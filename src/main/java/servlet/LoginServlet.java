@@ -74,10 +74,14 @@ public class LoginServlet extends HttpServlet {
 
                 out.println("<body>");
                 out.println("<h1>Bienvenido a mi aplicacion " + username + " Sesion con Exito!</h1>");
+                out.println("<a href='" + req.getContextPath() + "/index.html'>Volver al Inicio</a>");
                 out.println("</body>");
 
                 out.println("</html>");
             }
+            resp.sendRedirect(req.getContextPath() + "/index.html");
+        }else {
+            resp.sendError(HttpServletResponse.SC_UNAUTHORIZED, "Lo sentimos no tiene acceso o revise las credenciales");
         }
     }
 }
