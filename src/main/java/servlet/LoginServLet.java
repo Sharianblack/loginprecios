@@ -1,0 +1,50 @@
+package servlet;
+
+import jakarta.servlet.ServletException;
+import jakarta.servlet.annotation.WebServlet;
+import jakarta.servlet.http.Cookie;
+import jakarta.servlet.http.HttpServlet;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
+
+import java.io.IOException;
+import java.io.PrintWriter;
+import java.util.Arrays;
+import java.util.Optional;
+
+@WebServlet({"/login", "/login.html"})
+
+public class LoginServLet extends HttpServlet {
+    //inicializamos las variables estaticas para el login
+    final static String USERNAME = "admin";
+    final static String PASSWORD = "12345";
+
+    @Override
+    protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
+        //Creamos la cookie
+        Cookie[] cookies = req.getCookies() != null ? req.getCookies() : new Cookie[0];
+        //busco dentro de la cookie si existe algo de informacion
+        Optional<String> cookieOptional = Arrays.stream(cookies)
+                        .filter(c -> "username".equals(c.getName()))
+                //Convertimos la cookie a tipo String
+                        .map(Cookie::getValue)
+                                .findAny();
+        resp.setContentType("text/html;charset=UTF-8");
+        try (PrintWriter out = resp.getWriter()) {
+            //Creamos la plantilla html
+            out.println("<!DOCTYPE html>");
+
+            out.println("<html>");
+
+            out.println("<head>");
+            out.println("<title> Login </title>");
+            out.println("</head>");
+
+            out.println("<body>");
+            out.println("<h1> login </h1>");
+            out.println("</body>");
+
+            out.println("</html>");
+        }
+    }
+}
